@@ -1,0 +1,135 @@
+<div class="row">
+    <div class="col-md-3">
+        {{> admin/menu active="admins"}}
+    </div>
+    
+    <div class="col-md-9">
+        <!-- Formulario para nuevo administrador -->
+        <div class="card mb-4">
+            <div class="card-header" style="background: linear-gradient(135deg, #f8c8dc 0%, #f5b5e6 100%);">
+                <h4 class="mb-0"><i class="fas fa-user-plus"></i> Nuevo Administrador</h4>
+            </div>
+            <div class="card-body">
+                <form action="/admin/admins" method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombre *</label>
+                            <input type="text" class="form-control" name="name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Apellido *</label>
+                            <input type="text" class="form-control" name="lastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Usuario *</label>
+                            <input type="text" class="form-control" name="username" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Contraseña *</label>
+                            <input type="password" class="form-control" name="password" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Confirmar Contraseña *</label>
+                            <input type="password" class="form-control" name="confirmPassword" required>
+                        </div>
+                    </div>
+                    
+                    <div class="text-end">
+                        <button type="submit" class="btn" style="background-color: #a7d0cd; color: white;">
+                            <i class="fas fa-save"></i> Crear Administrador
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Lista de administradores -->
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, #a7d0cd 0%, #b5ead7 100%);">
+                <h4 class="mb-0"><i class="fas fa-user-shield"></i> Administradores del Sistema</h4>
+                {{#if usingMongoDB}}
+                <small class="text-success">✓ Conectado a MongoDB</small>
+                {{else}}
+                <small class="text-warning">⚠️ Usando datos de prueba</small>
+                {{/if}}
+            </div>
+            <div class="card-body">
+                {{#if admins.length}}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead style="background-color: #c1e1c1;">
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Email</th>
+                                    <th>Usuario</th>
+                                    <th>Estado</th>
+                                    <th>Fecha de Registro</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#each admins}}
+                                <tr>
+                                    <td>
+                                        <strong>{{this.name}} {{this.lastName}}</strong>
+                                    </td>
+                                    <td>{{this.email}}</td>
+                                    <td>
+                                        <span class="badge bg-info">{{this.username}}</span>
+                                    </td>
+                                    <td>
+                                        {{#if this.isActive}}
+                                            <span class="badge bg-success">Activo</span>
+                                        {{else}}
+                                            <span class="badge bg-danger">Inactivo</span>
+                                        {{/if}}
+                                    </td>
+                                    <td>
+                                        {{#if this.createdAt}}
+                                            {{formatDate this.createdAt}}
+                                        {{else}}
+                                            N/A
+                                        {{/if}}
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm me-2" style="background-color: #a7d0cd; color: white;">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <form action="/admin/admins/{{this._id}}/toggle-status" method="POST" style="display: inline;">
+                                            {{#if this.isActive}}
+                                            <button type="submit" class="btn btn-sm btn-warning">
+                                                <i class="fas fa-ban"></i>
+                                            </button>
+                                            {{else}}
+                                            <button type="submit" class="btn btn-sm btn-success">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            {{/if}}
+                                        </form>
+                                    </td>
+                                </tr>
+                                {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
+                {{else}}
+                    <div class="text-center py-5">
+                        <i class="fas fa-user-shield fa-3x text-muted mb-3"></i>
+                        <h4>No hay administradores registrados</h4>
+                        <p class="text-muted">Crea el primer administrador usando el formulario arriba</p>
+                    </div>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</div>

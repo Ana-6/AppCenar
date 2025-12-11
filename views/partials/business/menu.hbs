@@ -1,0 +1,12 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/business">Mi Comercio</a>
+        <div class="navbar-nav flex-row">
+            <a class="nav-link me-3 {{#eq active 'home'}}active{{/eq}}" href="/business">Dashboard</a>
+            <a class="nav-link me-3 {{#eq active 'orders'}}active{{/eq}}" href="/business/orders">Pedidos</a>
+            <a class="nav-link me-3 {{#eq active 'products'}}active{{/eq}}" href="/business/products">Productos</a>
+            <a class="nav-link me-3 {{#eq active 'profile'}}active{{/eq}}" href="/business/profile">Perfil</a>
+            <a class="nav-link text-danger" href="/logout">Salir</a>
+        </div>
+    </div>
+</nav>

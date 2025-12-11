@@ -1,0 +1,202 @@
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Registro - AppCenar</h3>
+            </div>
+            <div class="card-body">
+                <ul class="nav nav-tabs mb-4" id="registerTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="client-tab" data-bs-toggle="tab" 
+                                data-bs-target="#client" type="button" role="tab">
+                            Cliente / Delivery
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="business-tab" data-bs-toggle="tab" 
+                                data-bs-target="#business" type="button" role="tab">
+                            Comercio
+                        </button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content" id="registerTabContent">
+                    <!-- Tab Cliente/Delivery -->
+                    <div class="tab-pane fade show active" id="client" role="tabpanel">
+                        <form action="/register/client" method="POST">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">Nombre *</label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="lastName" class="form-label">Apellido *</label>
+                                    <input type="text" class="form-control" id="lastName" name="lastName" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email *</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label">Teléfono *</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="username" class="form-label">Nombre de Usuario *</label>
+                                    <input type="text" class="form-control" id="username" name="username" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="role" class="form-label">Tipo de Usuario *</label>
+                                    <select class="form-control" id="role" name="role" required>
+                                        <option value="">Seleccionar</option>
+                                        <option value="client">Cliente</option>
+                                        <option value="delivery">Delivery</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="password" class="form-label">Contraseña *</label>
+                                    <input type="password" class="form-control" id="password" name="password" required 
+                                           minlength="6">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="confirmPassword" class="form-label">Confirmar Contraseña *</label>
+                                    <input type="password" class="form-control" id="confirmPassword" 
+                                           name="confirmPassword" required minlength="6">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        Acepto los términos y condiciones
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">Registrarse como Cliente/Delivery</button>
+                                <a href="/login" class="btn btn-outline-secondary">¿Ya tienes cuenta? Inicia sesión</a>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Tab Comercio -->
+                    <div class="tab-pane fade" id="business" role="tabpanel">
+                        <form action="/register/business" method="POST">
+                            <div class="mb-3">
+                                <label for="businessName" class="form-label">Nombre del Comercio *</label>
+                                <input type="text" class="form-control" id="businessName" name="businessName" required>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="businessEmail" class="form-label">Email *</label>
+                                    <input type="email" class="form-control" id="businessEmail" name="email" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="businessPhone" class="form-label">Teléfono *</label>
+                                    <input type="tel" class="form-control" id="businessPhone" name="phone" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="openingTime" class="form-label">Hora de Apertura *</label>
+                                    <input type="time" class="form-control" id="openingTime" name="openingTime" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="closingTime" class="form-label">Hora de Cierre *</label>
+                                    <input type="time" class="form-control" id="closingTime" name="closingTime" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="businessType" class="form-label">Tipo de Comercio *</label>
+                                <select class="form-control" id="businessType" name="businessType" required>
+                                    <option value="">Seleccionar tipo</option>
+                                    <option value="1">Restaurante</option>
+                                    <option value="2">Supermercado</option>
+                                    <option value="3">Farmacia</option>
+                                    <option value="4">Tienda</option>
+                                    <option value="5">Otro</option>
+                                </select>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="businessPassword" class="form-label">Contraseña *</label>
+                                    <input type="password" class="form-control" id="businessPassword" 
+                                           name="password" required minlength="6">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="businessConfirmPassword" class="form-label">Confirmar Contraseña *</label>
+                                    <input type="password" class="form-control" id="businessConfirmPassword" 
+                                           name="confirmPassword" required minlength="6">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="businessTerms" required>
+                                    <label class="form-check-label" for="businessTerms">
+                                        Acepto los términos y condiciones para comercios
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success">Registrar Comercio</button>
+                                <a href="/login" class="btn btn-outline-secondary">¿Ya tienes cuenta? Inicia sesión</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Validación de contraseñas coincidentes
+document.addEventListener('DOMContentLoaded', function() {
+    // Validación para formulario de cliente/delivery
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const formClient = document.querySelector('#client form');
+    
+    if (formClient) {
+        formClient.addEventListener('submit', function(e) {
+            if (password.value !== confirmPassword.value) {
+                e.preventDefault();
+                alert('Las contraseñas no coinciden');
+                confirmPassword.focus();
+            }
+        });
+    }
+    
+    // Validación para formulario de comercio
+    const businessPassword = document.getElementById('businessPassword');
+    const businessConfirmPassword = document.getElementById('businessConfirmPassword');
+    const formBusiness = document.querySelector('#business form');
+    
+    if (formBusiness) {
+        formBusiness.addEventListener('submit', function(e) {
+            if (businessPassword.value !== businessConfirmPassword.value) {
+                e.preventDefault();
+                alert('Las contraseñas no coinciden');
+                businessConfirmPassword.focus();
+            }
+        });
+    }
+});
+</script>

@@ -1,0 +1,86 @@
+<div class="row">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, #ffdac1 0%, #fdfd96 100%);">
+                <h5 class="mb-0"><i class="fas fa-motorcycle"></i> Menú Delivery</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="/delivery" class="list-group-item list-group-item-action active">
+                    <i class="fas fa-home"></i> Inicio
+                </a>
+                <a href="/delivery/profile" class="list-group-item list-group-item-action">
+                    <i class="fas fa-user"></i> Mi Perfil
+                </a>
+                <a href="/delivery/orders" class="list-group-item list-group-item-action">
+                    <i class="fas fa-shopping-bag"></i> Mis Pedidos
+                </a>
+                <a href="/logout" class="list-group-item list-group-item-action text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, #ffdac1 0%, #fdfd96 100%);">
+                <h3 class="mb-0">🚚 Panel de Delivery</h3>
+            </div>
+            <div class="card-body">
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-8">
+                        <h4>Hola, {{user.name}}!</h4>
+                        <p class="text-muted">Estás listo para recibir y entregar pedidos.</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="p-3 rounded" style="background: linear-gradient(135deg, #a7d0cd 0%, #b5ead7 100%);">
+                            <i class="fas fa-bicycle fa-2x text-white"></i>
+                            <h5 class="text-white mt-2 mb-0">Estado: Disponible</h5>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pedidos activos -->
+                <div class="card">
+                    <div class="card-header" style="background-color: #c1e1c1;">
+                        <h5 class="mb-0"><i class="fas fa-clock"></i> Pedidos Asignados</h5>
+                    </div>
+                    <div class="card-body">
+                        {{#if orders.length}}
+                        <div class="list-group">
+                            {{#each orders}}
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Pedido #{{this.orderNumber}}</h6>
+                                        <small class="text-muted">{{this.business.businessName}}</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-warning">En Proceso</span>
+                                        <h5 class="mt-2 mb-0">RD$ {{this.total}}</h5>
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <a href="/delivery/orders/{{this._id}}" class="btn btn-sm" style="background-color: #a7d0cd; color: white;">
+                                        <i class="fas fa-eye"></i> Ver Detalles
+                                    </a>
+                                    <button class="btn btn-sm btn-success">
+                                        <i class="fas fa-check"></i> Completar
+                                    </button>
+                                </div>
+                            </div>
+                            {{/each}}
+                        </div>
+                        {{else}}
+                        <div class="text-center py-4">
+                            <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                            <h5>No tienes pedidos asignados</h5>
+                            <p class="text-muted">Los pedidos aparecerán aquí cuando te sean asignados</p>
+                        </div>
+                        {{/if}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

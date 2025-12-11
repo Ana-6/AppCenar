@@ -1,0 +1,107 @@
+{{! views/business/home.hbs }}
+{{#extend "layout"}}
+    {{#content "title"}}Panel Comercio{{/content}}
+    
+    {{#content "content"}}
+        <div class="container mt-4">
+            <h1 class="mb-4">Panel de Comercio</h1>
+            <p>Bienvenido, {{user.name}}!</p>
+            
+            {{#if stats}}
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card text-white bg-primary">
+                        <div class="card-body">
+                            <h5 class="card-title">{{stats.totalOrders}}</h5>
+                            <p class="card-text">Pedidos Totales</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-success">
+                        <div class="card-body">
+                            <h5 class="card-title">{{stats.todayOrders}}</h5>
+                            <p class="card-text">Pedidos Hoy</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-warning">
+                        <div class="card-body">
+                            <h5 class="card-title">{{stats.pendingOrders}}</h5>
+                            <p class="card-text">Pendientes</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-info">
+                        <div class="card-body">
+                            <h5 class="card-title">RD$ {{stats.totalRevenue}}</h5>
+                            <p class="card-text">Ingresos Totales</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{/if}}
+            
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Pedidos Recientes</h5>
+                </div>
+                <div class="card-body">
+                    {{#if orders.length}}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Pedido</th>
+                                    <th>Cliente</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                    <th>Fecha</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#each orders}}
+                                <tr>
+                                    <td>{{orderNumber}}</td>
+                                    <td>{{client.name}}</td>
+                                    <td>RD$ {{total}}</td>
+                                    <td>
+                                        <span class="badge 
+                                            {{#eq status 'pending'}}bg-warning
+                                            {{else eq status 'processing'}}bg-info
+                                            {{else eq status 'completed'}}bg-success
+                                            {{else}}bg-secondary{{/eq}}">
+                                            {{status}}
+                                        </span>
+                                    </td>
+                                    <td>{{formatDate createdAt}}</td>
+                                    <td>
+                                        <a href="/business/orders/{{_id}}" class="btn btn-sm btn-primary">
+                                            Ver
+                                        </a>
+                                    </td>
+                                </tr>
+                                {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
+                    {{else}}
+                    <p class="text-muted">No hay pedidos recientes</p>
+                    {{/if}}
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <h4>Acciones Rápidas</h4>
+                <div class="d-flex gap-2 mt-3">
+                    <a href="/business/products" class="btn btn-primary">Gestionar Productos</a>
+                    <a href="/business/orders" class="btn btn-secondary">Ver Todos los Pedidos</a>
+                    <a href="/business/profile" class="btn btn-outline-primary">Mi Perfil</a>
+                </div>
+            </div>
+        </div>
+    {{/content}}
+{{/extend}}

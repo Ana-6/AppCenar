@@ -1,0 +1,39 @@
+<div class="row">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Menú Cliente</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="/client" class="list-group-item list-group-item-action active">Home</a>
+                <a href="/client/profile" class="list-group-item list-group-item-action">Mi Perfil</a>
+                <a href="/client/orders" class="list-group-item list-group-item-action">Mis Pedidos</a>
+                <a href="/logout" class="list-group-item list-group-item-action text-danger">Cerrar Sesión</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h3 class="mb-0">Bienvenido, {{user.name}}</h3>
+            </div>
+            <div class="card-body">
+                <h4>¿Qué vas a pedir hoy?</h4>
+                <div class="row mt-4">
+                    {{#each businessTypes}}
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <h5>{{this.name}}</h5>
+                                <p class="text-muted small">{{this.description}}</p>
+                                <a href="/client/businesses/{{this._id}}" class="btn btn-primary">Ver comercios</a>
+                            </div>
+                        </div>
+                    </div>
+                    {{/each}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

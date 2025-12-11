@@ -1,0 +1,40 @@
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow">
+            <div class="card-header text-center" style="background: linear-gradient(to right, #a7d0cd, #b5ead7);">
+                <h3><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</h3>
+            </div>
+            <div class="card-body">
+                <form action="/login" method="POST">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email o Usuario</label>
+                        <input type="text" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn" style="background-color: #a7d0cd; color: white;">
+                            <i class="fas fa-sign-in-alt"></i> Ingresar
+                        </button>
+                    </div>
+                </form>
+                
+                <hr>
+                
+                <div class="d-grid gap-2">
+                    <a href="/register" class="btn" style="background-color: #f8c8dc; color: white;">
+                        <i class="fas fa-user-plus"></i> Registrarse como Cliente/Delivery
+                    </a>
+                    <a href="/register/business" class="btn" style="background-color: #c1e1c1; color: white;">
+                        <i class="fas fa-store"></i> Registrarse como Comercio
+                    </a>
+                    <a href="/forgot-password" class="btn" style="background-color: #ffdac1; color: #5a5a5a;">
+                        <i class="fas fa-key"></i> ¿Olvidó su contraseña?
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

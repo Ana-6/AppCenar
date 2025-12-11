@@ -1,0 +1,103 @@
+<div class="row">
+    <div class="col-md-3">
+        {{> client/menu active="addresses"}}
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #d8bfd8 0%, #e6e6fa 100%);">
+                <h4 class="mb-0"><i class="fas fa-map-marker-alt"></i> Mis Direcciones</h4>
+                <a href="/client/addresses/new" class="btn btn-sm" style="background-color: #a7d0cd; color: white;">
+                    <i class="fas fa-plus"></i> Nueva Dirección
+                </a>
+            </div>
+            <div class="card-body">
+                <div class="row" id="addresses-list">
+                    <!-- Las direcciones se cargarán aquí -->
+                    <div class="col-12 text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                        <p class="mt-3">Cargando direcciones...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Cargar direcciones del localStorage
+    let addresses = JSON.parse(localStorage.getItem('addresses')) || [];
+    
+    const addressesList = document.getElementById('addresses-list');
+    
+    if (addresses.length === 0) {
+        addressesList.innerHTML = `
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-map-marked-alt fa-3x text-muted mb-3"></i>
+                <h4>No tienes direcciones guardadas</h4>
+                <p class="text-muted">Agrega una dirección para poder hacer pedidos</p>
+                <a href="/client/addresses/new" class="btn" style="background-color: #a7d0cd; color: white;">
+                    <i class="fas fa-plus"></i> Agregar Dirección
+                </a>
+            </div>
+        `;
+    } else {
+        addressesList.innerHTML = addresses.map((address, index) => `
+            <div class="col-md-6 mb-3">
+                <div class="card h-100 hover-lift">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h5 class="card-title">${address.name}</h5>
+                                <p class="card-text text-muted">${address.description}</p>
+                                ${address.isDefault ? `
+                                <span class="badge" style="background-color: #c1e1c1; color: #5a5a5a;">
+                                    <i class="fas fa-star"></i> Predeterminada
+                                </span>
+                                ` : ''}
+                            </div>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-primary edit-address" data-index="${index}">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-outline-danger delete-address" data-index="${index}">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        
+        // Agregar event listeners
+        document.querySelectorAll('.edit-address').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const index = parseInt(this.dataset.index);
+                const address = addresses[index];
+                
+                // Redirigir a formulario de edición (simulado)
+                localStorage.setItem('editingAddress', JSON.stringify(address));
+                localStorage.setItem('editingIndex', index);
+                window.location.href = '/client/addresses/new';
+            });
+        });
+        
+        document.querySelectorAll('.delete-address').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const index = parseInt(this.dataset.index);
+                const address = addresses[index];
+                
+                if (confirm(`¿Eliminar la dirección "${address.name}"?`)) {
+                    addresses.splice(index, 1);
+                    localStorage.setItem('addresses', JSON.stringify(addresses));
+                    location.reload();
+                }
+            });
+        });
+    }
+});
+</script>

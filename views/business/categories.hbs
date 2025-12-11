@@ -1,0 +1,109 @@
+<div class="row">
+    <div class="col-md-3">
+        {{> business/menu}}
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, #a7d0cd 0%, #b5ead7 100%);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0"><i class="fas fa-tags"></i> Mis Categorías</h4>
+                    <button class="btn btn-sm" style="background-color: #f8c8dc; color: #5a5a5a;" 
+                            data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                        <i class="fas fa-plus"></i> Nueva Categoría
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                {{#if categories}}
+                <div class="row">
+                    {{#each categories}}
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header" style="background-color: #f8c8dc;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">{{this.name}}</h5>
+                                    <span class="badge" style="background-color: #a7d0cd;">
+                                        {{this.productsCount}} productos
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text">{{this.description}}</p>
+                                <div class="d-flex justify-content-between">
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock"></i> Creada: {{formatDate this.createdAt}}
+                                    </small>
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm" style="background-color: #a7d0cd; color: white;">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{/each}}
+                </div>
+                {{else}}
+                <div class="text-center py-5">
+                    <i class="fas fa-tags fa-3x text-muted mb-3"></i>
+                    <h4 class="mb-3">No tienes categorías creadas</h4>
+                    <p class="text-muted mb-4">Crea categorías para organizar tus productos</p>
+                    <button class="btn" style="background-color: #f8c8dc; color: #5a5a5a;" 
+                            data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                        <i class="fas fa-plus"></i> Crear mi primera categoría
+                    </button>
+                </div>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para agregar categoría -->
+<div class="modal fade" id="addCategoryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #a7d0cd; color: white;">
+                <h5 class="modal-title"><i class="fas fa-plus"></i> Nueva Categoría</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addCategoryForm">
+                    <div class="mb-3">
+                        <label class="form-label">Nombre de la categoría *</label>
+                        <input type="text" class="form-control" name="name" placeholder="Ej: Entradas, Bebidas" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        <textarea class="form-control" name="description" rows="3" 
+                                  placeholder="Describe esta categoría..."></textarea>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn" style="background-color: #f8c8dc; color: #5a5a5a;">
+                            <i class="fas fa-save"></i> Guardar Categoría
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('addCategoryForm');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Categoría creada exitosamente!');
+            $('#addCategoryModal').modal('hide');
+            form.reset();
+        });
+    }
+});
+</script>

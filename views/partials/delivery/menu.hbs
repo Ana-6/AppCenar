@@ -1,0 +1,19 @@
+<div class="card mb-4">
+    <div class="card-header" style="background: linear-gradient(135deg, #f8c8dc 0%, #f5b5e6 100%);">
+        <h5 class="mb-0"><i class="fas fa-motorcycle"></i> Menú Delivery</h5>
+    </div>
+    <div class="list-group list-group-flush">
+        <a href="/delivery" class="list-group-item list-group-item-action {{#if (eq active 'home')}}active{{/if}}">
+            <i class="fas fa-home me-2"></i> Inicio
+        </a>
+        <a href="/delivery/profile" class="list-group-item list-group-item-action {{#if (eq active 'profile')}}active{{/if}}">
+            <i class="fas fa-user-circle me-2"></i> Mi Perfil
+        </a>
+        <a href="/delivery/orders" class="list-group-item list-group-item-action {{#if (eq active 'orders')}}active{{/if}}">
+            <i class="fas fa-list me-2"></i> Mis Pedidos
+        </a>
+        <a href="/logout" class="list-group-item list-group-item-action text-danger">
+            <i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión
+        </a>
+    </div>
+</div>

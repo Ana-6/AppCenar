@@ -1,0 +1,25 @@
+<div class="card mb-4">
+    <div class="card-header" style="background: linear-gradient(135deg, #f8c8dc 0%, #f5b5e6 100%);">
+        <h5 class="mb-0"><i class="fas fa-store"></i> Menú Comercio</h5>
+    </div>
+    <div class="list-group list-group-flush">
+        <a href="/business" class="list-group-item list-group-item-action {{#if (eq active 'home')}}active{{/if}}">
+            <i class="fas fa-home me-2"></i> Inicio
+        </a>
+        <a href="/business/orders" class="list-group-item list-group-item-action {{#if (eq active 'orders')}}active{{/if}}">
+            <i class="fas fa-shopping-bag me-2"></i> Pedidos
+        </a>
+        <a href="/business/products" class="list-group-item list-group-item-action {{#if (eq active 'products')}}active{{/if}}">
+            <i class="fas fa-utensils me-2"></i> Productos
+        </a>
+        <a href="/business/categories" class="list-group-item list-group-item-action {{#if (eq active 'categories')}}active{{/if}}">
+            <i class="fas fa-tags me-2"></i> Categorías
+        </a>
+        <a href="/business/profile" class="list-group-item list-group-item-action {{#if (eq active 'profile')}}active{{/if}}">
+            <i class="fas fa-store me-2"></i> Mi Comercio
+        </a>
+        <a href="/logout" class="list-group-item list-group-item-action text-danger">
+            <i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión
+        </a>
+    </div>
+</div>

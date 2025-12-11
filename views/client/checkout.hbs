@@ -1,0 +1,185 @@
+<div class="row">
+    <div class="col-md-3">
+        {{> client/menu active="home"}}
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background-color: #c1e1c1;">
+                <h4 class="mb-0"><i class="fas fa-credit-card"></i> Confirmar Pedido</h4>
+                <a href="/client/products/{{business._id}}" class="btn btn-sm btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </a>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-7">
+                        <!-- Direcciones -->
+                        <div class="card mb-4">
+                            <div class="card-header" style="background-color: #f8c8dc;">
+                                <h5 class="mb-0">Seleccionar Dirección de Entrega</h5>
+                            </div>
+                            <div class="card-body">
+                                {{#each addresses}}
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="radio" 
+                                           name="addressId" id="address-{{this._id}}" 
+                                           value="{{this._id}}"
+                                           {{#if this.isDefault}}checked{{/if}}
+                                           required>
+                                    <label class="form-check-label" for="address-{{this._id}}">
+                                        <strong>{{this.name}}</strong>
+                                        <p class="mb-0 text-muted small">{{this.description}}</p>
+                                        {{#if this.isDefault}}
+                                        <span class="badge bg-success">Predeterminada</span>
+                                        {{/if}}
+                                    </label>
+                                </div>
+                                {{/each}}
+                                
+                                {{#unless addresses.length}}
+                                <div class="text-center py-3">
+                                    <i class="fas fa-map-marker-alt fa-2x text-muted mb-3"></i>
+                                    <p class="text-muted">No tienes direcciones guardadas</p>
+                                    <a href="/client/addresses/new" class="btn btn-sm" style="background-color: #a7d0cd; color: white;">
+                                        <i class="fas fa-plus"></i> Agregar Dirección
+                                    </a>
+                                </div>
+                                {{/unless}}
+                            </div>
+                        </div>
+                        
+                        <!-- Notas -->
+                        <div class="card">
+                            <div class="card-header" style="background-color: #ffdac1;">
+                                <h5 class="mb-0">Notas del Pedido (Opcional)</h5>
+                            </div>
+                            <div class="card-body">
+                                <textarea class="form-control" name="notes" rows="3" 
+                                          placeholder="Ej: Sin cebolla, entregar en recepción, etc."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-5">
+                        <!-- Resumen del pedido -->
+                        <div class="card sticky-top" style="top: 20px;">
+                            <div class="card-header" style="background-color: #a7d0cd; color: white;">
+                                <h5 class="mb-0">Resumen del Pedido</h5>
+                            </div>
+                            <div class="card-body">
+                                <!-- Información del comercio -->
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="flex-shrink-0">
+                                        <img src="{{business.logo}}" class="rounded-circle" 
+                                             alt="{{business.businessName}}" 
+                                             style="width: 50px; height: 50px; object-fit: cover;">
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="mb-0">{{business.businessName}}</h6>
+                                        <small class="text-muted">
+                                            <i class="fas fa-clock"></i> {{business.openingTime}} - {{business.closingTime}}
+                                        </small>
+                                    </div>
+                                </div>
+                                
+                                <!-- Productos -->
+                                <h6>Productos:</h6>
+                                <div class="mb-3" style="max-height: 200px; overflow-y: auto;">
+                                    {{#each products}}
+                                    <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                                        <div>
+                                            <p class="mb-0 small">{{this.name}}</p>
+                                            <small class="text-muted">Cantidad: {{this.quantity}}</small>
+                                        </div>
+                                        <span class="text-success">RD$ {{multiply this.price this.quantity}}</span>
+                                    </div>
+                                    {{/each}}
+                                </div>
+                                
+                                <!-- Totales -->
+                                <div class="border-top pt-3">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Subtotal:</span>
+                                        <span>RD$ {{subtotal}}</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>ITBIS (18%):</span>
+                                        <span>RD$ {{tax}}</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-3 fw-bold">
+                                        <span>Total:</span>
+                                        <span>RD$ {{total}}</span>
+                                    </div>
+                                    
+                                    <!-- Formulario de confirmación -->
+                                    <form action="/client/order/create" method="POST">
+                                        <input type="hidden" name="businessId" value="{{business._id}}">
+                                        <input type="hidden" name="products" value='{{{json products}}}'>
+                                        <input type="hidden" name="subtotal" value="{{subtotal}}">
+                                        <input type="hidden" name="total" value="{{total}}">
+                                        <div id="address-input-container">
+                                            <!-- La dirección seleccionada se agregará aquí -->
+                                        </div>
+                                        <div id="notes-input-container">
+                                            <!-- Las notas se agregarán aquí -->
+                                        </div>
+                                        
+                                        <button type="submit" class="btn w-100" 
+                                                style="background-color: #a7d0cd; color: white;"
+                                                id="confirm-order-btn" {{#unless addresses.length}}disabled{{/unless}}>
+                                            <i class="fas fa-check-circle"></i> Confirmar Pedido
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const addressRadios = document.querySelectorAll('input[name="addressId"]');
+    const notesTextarea = document.querySelector('textarea[name="notes"]');
+    const confirmBtn = document.getElementById('confirm-order-btn');
+    const addressContainer = document.getElementById('address-input-container');
+    const notesContainer = document.getElementById('notes-input-container');
+    
+    // Actualizar botón de confirmación cuando se selecciona una dirección
+    addressRadios.forEach(radio => {
+        radio.addEventListener('change', function() {
+            confirmBtn.disabled = false;
+            
+            // Actualizar input hidden de dirección
+            addressContainer.innerHTML = `
+                <input type="hidden" name="addressId" value="${this.value}">
+            `;
+        });
+    });
+    
+    // Actualizar input hidden de notas
+    notesTextarea.addEventListener('input', function() {
+        notesContainer.innerHTML = `
+            <input type="hidden" name="notes" value="${this.value}">
+        `;
+    });
+    
+    // Inicializar con la dirección predeterminada seleccionada
+    const defaultAddress = document.querySelector('input[name="addressId"]:checked');
+    if (defaultAddress) {
+        addressContainer.innerHTML = `
+            <input type="hidden" name="addressId" value="${defaultAddress.value}">
+        `;
+        confirmBtn.disabled = false;
+    }
+    
+    // Inicializar notas
+    notesContainer.innerHTML = `
+        <input type="hidden" name="notes" value="${notesTextarea.value}">
+    `;
+});
+</script>

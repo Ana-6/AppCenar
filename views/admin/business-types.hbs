@@ -1,0 +1,91 @@
+<div class="row">
+    <div class="col-md-3">
+        {{> admin/menu active="business-types"}}
+    </div>
+    
+    <div class="col-md-9">
+        <!-- Formulario para nuevo tipo -->
+        <div class="card mb-4">
+            <div class="card-header" style="background: linear-gradient(135deg, #f8c8dc 0%, #f5b5e6 100%);">
+                <h4 class="mb-0"><i class="fas fa-plus"></i> Nuevo Tipo de Comercio</h4>
+            </div>
+            <div class="card-body">
+                <form action="/admin/business-types" method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombre *</label>
+                            <input type="text" class="form-control" name="name" required 
+                                   placeholder="Ej: Restaurantes, Supermercados">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Icono (emoji)</label>
+                            <input type="text" class="form-control" name="icon" 
+                                   placeholder="🍕, 🛒, 💊, etc.">
+                            <small class="text-muted">Usa emojis para representar el tipo</small>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        <textarea class="form-control" name="description" rows="3" 
+                                  placeholder="Describe este tipo de comercio..."></textarea>
+                    </div>
+                    
+                    <div class="text-end">
+                        <button type="submit" class="btn" style="background-color: #a7d0cd; color: white;">
+                            <i class="fas fa-save"></i> Guardar Tipo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Lista de tipos existentes -->
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, #a7d0cd 0%, #b5ead7 100%);">
+                <h4 class="mb-0"><i class="fas fa-tags"></i> Tipos de Comercio</h4>
+                {{#if usingMongoDB}}
+                <small class="text-success">✓ Conectado a MongoDB</small>
+                {{else}}
+                <small class="text-warning">⚠️ Usando datos de prueba</small>
+                {{/if}}
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {{#each businessTypes}}
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <div class="display-4 mb-3">{{this.icon}}</div>
+                                <h5 class="card-title">{{this.name}}</h5>
+                                <p class="card-text text-muted">{{this.description}}</p>
+                                <div class="mt-3">
+                                    <span class="badge" style="background-color: #f8c8dc; color: #5a5a5a;">
+                                        {{this.businessCount}} comercios
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <div class="btn-group w-100">
+                                    <button class="btn btn-sm" style="background-color: #a7d0cd; color: white;">
+                                        <i class="fas fa-edit"></i> Editar
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i> Eliminar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{else}}
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-tags fa-3x text-muted mb-3"></i>
+                        <h4>No hay tipos de comercio</h4>
+                        <p class="text-muted">Crea tu primer tipo de comercio usando el formulario arriba</p>
+                    </div>
+                    {{/each}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

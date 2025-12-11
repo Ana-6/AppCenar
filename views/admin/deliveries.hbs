@@ -1,0 +1,128 @@
+<div class="row">
+    <div class="col-md-3">
+        {{> admin/menu active="deliveries"}}
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, #a7d0cd 0%, #b5ead7 100%);">
+                <h4 class="mb-0"><i class="fas fa-motorcycle"></i> Gestión de Deliveries</h4>
+                {{#if usingMongoDB}}
+                <small class="text-success">✓ Conectado a MongoDB</small>
+                {{else}}
+                <small class="text-warning">⚠️ Usando datos de prueba</small>
+                {{/if}}
+            </div>
+            <div class="card-body">
+                {{#if deliveries.length}}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead style="background-color: #c1e1c1;">
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Email</th>
+                                    <th>Teléfono</th>
+                                    <th>Estado</th>
+                                    <th>Vehículo</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#each deliveries}}
+                                <tr>
+                                    <td>
+                                        <strong>{{this.name}} {{this.lastName}}</strong>
+                                    </td>
+                                    <td>{{this.email}}</td>
+                                    <td>{{this.phone}}</td>
+                                    <td>
+                                        {{#if this.isActive}}
+                                            <span class="badge bg-success">Activo</span>
+                                        {{else}}
+                                            <span class="badge bg-danger">Inactivo</span>
+                                        {{/if}}
+                                        {{#if this.status}}
+                                            <br><small class="text-muted">{{this.status}}</small>
+                                        {{/if}}
+                                    </td>
+                                    <td>
+                                        {{#if this.vehicle}}
+                                            <span class="badge" style="background-color: #a7d0cd;">
+                                                {{this.vehicle}}
+                                            </span>
+                                        {{else}}
+                                            <span class="text-muted">No especificado</span>
+                                        {{/if}}
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm me-2" style="background-color: #a7d0cd; color: white;">
+                                            <i class="fas fa-edit"></i> Editar
+                                        </button>
+                                        <form action="/admin/deliveries/{{this._id}}/toggle-status" method="POST" style="display: inline;">
+                                            {{#if this.isActive}}
+                                            <button type="submit" class="btn btn-sm btn-warning">
+                                                <i class="fas fa-ban"></i> Desactivar
+                                            </button>
+                                            {{else}}
+                                            <button type="submit" class="btn btn-sm btn-success">
+                                                <i class="fas fa-check"></i> Activar
+                                            </button>
+                                            {{/if}}
+                                        </form>
+                                    </td>
+                                </tr>
+                                {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
+                {{else}}
+                    <div class="text-center py-5">
+                        <i class="fas fa-motorcycle fa-3x text-muted mb-3"></i>
+                        <h4>No hay deliveries registrados</h4>
+                        <p class="text-muted">Los deliveries aparecerán aquí cuando se registren</p>
+                    </div>
+                {{/if}}
+                
+                <!-- Estadísticas -->
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="card text-center" style="background-color: #f9f9f9;">
+                            <div class="card-body">
+                                <h3 class="text-success mb-0">
+                                    {{#if deliveries.length}}
+                                        {{deliveries.length}}
+                                    {{else}}
+                                        0
+                                    {{/if}}
+                                </h3>
+                                <p class="text-muted mb-0">Total Deliveries</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center" style="background-color: #f9f9f9;">
+                            <div class="card-body">
+                                <h3 class="text-primary mb-0">
+                                    {{#each deliveries}}
+                                        {{#if this.isActive}}
+                                            {{add @index 1}}
+                                        {{/if}}
+                                    {{/each}}
+                                </h3>
+                                <p class="text-muted mb-0">Activos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center" style="background-color: #f9f9f9;">
+                            <div class="card-body">
+                                <h3 class="text-warning mb-0">85%</h3>
+                                <p class="text-muted mb-0">Tasa de éxito</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

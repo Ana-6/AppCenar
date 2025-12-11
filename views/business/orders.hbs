@@ -1,0 +1,54 @@
+{{! views/business/orders.hbs }}
+{{#extend "layout"}}
+    {{#content "title"}}Pedidos del Comercio{{/content}}
+    
+    {{#content "content"}}
+        <div class="container mt-4">
+            <h1 class="mb-4">Pedidos del Comercio</h1>
+            
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Pedido #</th>
+                                    <th>Cliente</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                    <th>Fecha</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#each orders}}
+                                <tr>
+                                    <td>{{orderNumber}}</td>
+                                    <td>{{client.name}}</td>
+                                    <td>RD$ {{total}}</td>
+                                    <td>
+                                        <span class="badge 
+                                            {{#eq status 'pending'}}bg-warning
+                                            {{else eq status 'processing'}}bg-info
+                                            {{else eq status 'completed'}}bg-success
+                                            {{else eq status 'cancelled'}}bg-danger
+                                            {{else}}bg-secondary{{/eq}}">
+                                            {{status}}
+                                        </span>
+                                    </td>
+                                    <td>{{formatDate createdAt}}</td>
+                                    <td>
+                                        <a href="/business/orders/{{_id}}" class="btn btn-sm btn-primary">
+                                            Ver
+                                        </a>
+                                    </td>
+                                </tr>
+                                {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{/content}}
+{{/extend}}

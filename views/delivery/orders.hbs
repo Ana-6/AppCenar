@@ -1,0 +1,77 @@
+<div class="row">
+    <div class="col-md-3">
+        {{> delivery/menu active="orders"}}
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, #a7d0cd 0%, #b5ead7 100%);">
+                <h4 class="mb-0"><i class="fas fa-list"></i> Mis Pedidos Asignados</h4>
+            </div>
+            <div class="card-body">
+                {{#if orders.length}}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead style="background-color: #c1e1c1;">
+                                <tr>
+                                    <th># Pedido</th>
+                                    <th>Cliente</th>
+                                    <th>Comercio</th>
+                                    <th>Fecha</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#each orders}}
+                                <tr>
+                                    <td>
+                                        <strong>{{this.orderNumber}}</strong>
+                                    </td>
+                                    <td>{{this.client.name}}</td>
+                                    <td>{{this.business.businessName}}</td>
+                                    <td>{{formatDate this.createdAt}}</td>
+                                    <td class="text-success fw-bold">RD$ {{this.total}}</td>
+                                    <td>
+                                        {{#if (eq this.status 'pending')}}
+                                            <span class="badge bg-warning text-dark">Pendiente</span>
+                                        {{else if (eq this.status 'processing')}}
+                                            <span class="badge bg-info">En Camino</span>
+                                        {{else if (eq this.status 'completed')}}
+                                            <span class="badge bg-success">Entregado</span>
+                                        {{else}}
+                                            <span class="badge bg-secondary">{{this.status}}</span>
+                                        {{/if}}
+                                    </td>
+                                    <td>
+                                        <a href="/delivery/orders/{{this._id}}" class="btn btn-sm" style="background-color: #a7d0cd; color: white;">
+                                            <i class="fas fa-eye"></i> Ver
+                                        </a>
+                                        {{#if (eq this.status 'processing')}}
+                                        <form action="/delivery/orders/{{this._id}}/deliver" method="POST" style="display: inline;">
+                                            <button type="submit" class="btn btn-sm btn-success">
+                                                <i class="fas fa-check"></i> Entregado
+                                            </button>
+                                        </form>
+                                        {{/if}}
+                                    </td>
+                                </tr>
+                                {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
+                {{else}}
+                    <div class="text-center py-5">
+                        <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                        <h4 class="mb-3">No tienes pedidos asignados</h4>
+                        <p class="text-muted mb-4">Los pedidos aparecerán aquí cuando te sean asignados</p>
+                        <a href="/delivery" class="btn" style="background-color: #f8c8dc; color: #5a5a5a;">
+                            <i class="fas fa-home"></i> Volver al inicio
+                        </a>
+                    </div>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</div>

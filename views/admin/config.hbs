@@ -1,0 +1,138 @@
+<div class="row">
+    <div class="col-md-3">
+        {{> admin/menu active="config"}}
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, #a7d0cd 0%, #b5ead7 100%);">
+                <h4 class="mb-0"><i class="fas fa-cog"></i> Configuración del Sistema</h4>
+                {{#if usingMongoDB}}
+                <small class="text-success">✓ Conectado a MongoDB</small>
+                {{else}}
+                <small class="text-warning">⚠️ Usando datos de prueba</small>
+                {{/if}}
+            </div>
+            <div class="card-body">
+                <form action="/admin/config" method="POST">
+                    <!-- Configuración de Impuestos -->
+                    <div class="card mb-4">
+                        <div class="card-header" style="background-color: #f8c8dc;">
+                            <h5 class="mb-0"><i class="fas fa-percentage"></i> Configuración de Impuestos</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">ITBIS (%)</label>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" name="itbis" 
+                                                   value="{{config.itbis}}" min="0" max="50" step="0.1">
+                                            <span class="input-group-text">%</span>
+                                        </div>
+                                        <small class="text-muted">Impuesto aplicado a todos los pedidos</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Moneda</label>
+                                        <select class="form-select" name="currency">
+                                            <option value="DOP" {{#if (eq config.currency 'DOP')}}selected{{/if}}>Pesos Dominicanos (DOP)</option>
+                                            <option value="USD" {{#if (eq config.currency 'USD')}}selected{{/if}}>Dólares (USD)</option>
+                                            <option value="EUR" {{#if (eq config.currency 'EUR')}}selected{{/if}}>Euros (EUR)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Configuración General -->
+                    <div class="card mb-4">
+                        <div class="card-header" style="background-color: #f8c8dc;">
+                            <h5 class="mb-0"><i class="fas fa-info-circle"></i> Configuración General</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Nombre de la Aplicación</label>
+                                        <input type="text" class="form-control" name="appName" 
+                                               value="{{config.appName}}">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Tiempo máximo de entrega (minutos)</label>
+                                        <input type="number" class="form-control" name="deliveryTime" 
+                                               value="45" min="15" max="120">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Costo mínimo de pedido</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">RD$</span>
+                                            <input type="number" class="form-control" name="minOrder" 
+                                                   value="150" min="0">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Costo de entrega</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">RD$</span>
+                                            <input type="number" class="form-control" name="deliveryFee" 
+                                                   value="50" min="0">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Configuración de Notificaciones -->
+                    <div class="card mb-4">
+                        <div class="card-header" style="background-color: #f8c8dc;">
+                            <h5 class="mb-0"><i class="fas fa-bell"></i> Notificaciones</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                                <label class="form-check-label" for="emailNotifications">
+                                    Notificaciones por Email
+                                </label>
+                            </div>
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="smsNotifications" checked>
+                                <label class="form-check-label" for="smsNotifications">
+                                    Notificaciones por SMS
+                                </label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="pushNotifications" checked>
+                                <label class="form-check-label" for="pushNotifications">
+                                    Notificaciones Push
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Botones de acción -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="reset" class="btn btn-secondary me-2">
+                            <i class="fas fa-undo"></i> Restaurar Valores
+                        </button>
+                        <button type="submit" class="btn" style="background-color: #f8c8dc; color: #5a5a5a;">
+                            <i class="fas fa-save"></i> Guardar Configuración
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

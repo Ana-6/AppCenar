@@ -1,0 +1,183 @@
+<div class="row">
+    <div class="col-md-3">
+        {{> client/menu active="home"}}
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <a href="/client" class="btn btn-sm" style="background-color: #a7d0cd; color: white;">
+                            <i class="fas fa-arrow-left"></i> Volver
+                        </a>
+                    </div>
+                    <div class="text-end">
+                        <h4 class="mb-0">{{businessType.name}}</h4>
+                        <p class="text-muted mb-0">{{count}} comercios disponibles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Buscador -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="GET" class="mb-0">
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="search" placeholder="Buscar comercios..." value="{{search}}">
+                        <button class="btn" type="submit" style="background-color: #f8c8dc; color: #5a5a5a;">
+                            <i class="fas fa-search"></i> Buscar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Listado de comercios -->
+        <div class="row">
+            {{#each businesses}}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 hover-lift">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-4">
+                            <div class="h-100 d-flex align-items-center justify-content-center" 
+                                 style="background-color: #f5f5f5; min-height: 150px;">
+                                <i class="fas fa-store fa-2x" style="color: #a7d0cd;"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body d-flex flex-column h-100">
+                                <div>
+                                    <h5 class="card-title">{{this.businessName}}</h5>
+                                    <p class="card-text text-muted small mb-2">
+                                        <i class="fas fa-clock"></i> {{this.openingTime}} - {{this.closingTime}}
+                                    </p>
+                                </div>
+                                <div class="mt-auto">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <a href="/client/products/{{this._id}}" class="btn btn-sm" style="background-color: #a7d0cd; color: white;">
+                                            <i class="fas fa-eye"></i> Ver Productos
+                                        </a>
+                                        <button class="btn btn-sm btn-outline-danger toggle-favorite" 
+                                                data-business-id="{{this._id}}"
+                                                data-business-name="{{this.businessName}}">
+                                            <i class="far fa-heart"></i> Favorito
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{else}}
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <i class="fas fa-store-slash fa-3x text-muted mb-3"></i>
+                        <h4>No hay comercios disponibles</h4>
+                        <p class="text-muted">Intenta con otra categoría</p>
+                    </div>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+    </div>
+</div>
+
+<script>
+// Sistema de favoritos
+document.addEventListener('DOMContentLoaded', function() {
+    // Cargar favoritos del localStorage
+    let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+    
+    // Actualizar botones de favoritos
+    function updateFavoriteButtons() {
+        document.querySelectorAll('.toggle-favorite').forEach(btn => {
+            const businessId = btn.dataset.businessId;
+            const isFavorite = favorites.includes(businessId);
+            
+            if (isFavorite) {
+                btn.innerHTML = '<i class="fas fa-heart"></i> En Favoritos';
+                btn.classList.remove('btn-outline-danger');
+                btn.classList.add('btn-danger');
+            } else {
+                btn.innerHTML = '<i class="far fa-heart"></i> Favorito';
+                btn.classList.remove('btn-danger');
+                btn.classList.add('btn-outline-danger');
+            }
+        });
+    }
+    
+    // Inicializar botones
+    updateFavoriteButtons();
+    
+    // Manejar clic en botón de favoritos
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.toggle-favorite')) {
+            const btn = e.target.closest('.toggle-favorite');
+            const businessId = btn.dataset.businessId;
+            const businessName = btn.dataset.businessName;
+            
+            const index = favorites.indexOf(businessId);
+            
+            if (index === -1) {
+                // Agregar a favoritos
+                favorites.push(businessId);
+                showToast(`"${businessName}" agregado a favoritos`, 'success');
+            } else {
+                // Quitar de favoritos
+                favorites.splice(index, 1);
+                showToast(`"${businessName}" quitado de favoritos`, 'warning');
+            }
+            
+            // Guardar en localStorage
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            
+            // Actualizar botones
+            updateFavoriteButtons();
+        }
+    });
+    
+    // Función para mostrar notificaciones
+    function showToast(message, type = 'success') {
+        // Crear toast
+        const toast = document.createElement('div');
+        toast.className = `toast align-items-center text-white bg-${type === 'success' ? 'success' : 'warning'} border-0`;
+        toast.setAttribute('role', 'alert');
+        toast.setAttribute('aria-live', 'assertive');
+        toast.setAttribute('aria-atomic', 'true');
+        
+        toast.innerHTML = `
+            <div class="d-flex">
+                <div class="toast-body">
+                    ${message}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        `;
+        
+        // Crear contenedor si no existe
+        let container = document.getElementById('toast-container');
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'toast-container';
+            container.className = 'toast-container position-fixed top-0 end-0 p-3';
+            container.style.zIndex = '1050';
+            document.body.appendChild(container);
+        }
+        
+        container.appendChild(toast);
+        
+        // Mostrar toast con Bootstrap
+        const bsToast = new bootstrap.Toast(toast);
+        bsToast.show();
+        
+        // Remover después de que se oculta
+        toast.addEventListener('hidden.bs.toast', function() {
+            toast.remove();
+        });
+    }
+});
+</script>

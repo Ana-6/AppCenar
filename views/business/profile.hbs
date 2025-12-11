@@ -1,0 +1,94 @@
+{{! views/business/profile.hbs }}
+{{#extend "layout"}}
+    {{#content "title"}}Mi Perfil - Comercio{{/content}}
+    
+    {{#content "content"}}
+        <div class="container mt-4">
+            <h1 class="mb-4">Perfil del Comercio</h1>
+            
+            {{#if success_msg}}
+            <div class="alert alert-success">{{success_msg}}</div>
+            {{/if}}
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <span style="font-size: 64px;">🏪</span>
+                            </div>
+                            <h4>{{businessInfo.name}}</h4>
+                            <p class="text-muted">{{businessInfo.type}}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h6 class="mb-0">Información de Contacto</h6>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Email:</strong> {{businessInfo.email}}</p>
+                            <p><strong>Teléfono:</strong> {{businessInfo.phone}}</p>
+                            <p><strong>Horario:</strong> {{businessInfo.openingTime}} - {{businessInfo.closingTime}}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Editar Información</h5>
+                        </div>
+                        <div class="card-body">
+                            <form method="POST" action="/business/profile">
+                                <div class="mb-3">
+                                    <label class="form-label">Nombre del Comercio</label>
+                                    <input type="text" class="form-control" name="name" 
+                                           value="{{businessInfo.name}}" required>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Teléfono</label>
+                                        <input type="tel" class="form-control" name="phone" 
+                                               value="{{businessInfo.phone}}" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Tipo de Comercio</label>
+                                        <input type="text" class="form-control" 
+                                               value="{{businessInfo.type}}" disabled>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Dirección</label>
+                                    <textarea class="form-control" name="address" rows="2">{{businessInfo.address}}</textarea>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Hora de Apertura</label>
+                                        <input type="time" class="form-control" name="openingTime" 
+                                               value="{{businessInfo.openingTime}}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Hora de Cierre</label>
+                                        <input type="time" class="form-control" name="closingTime" 
+                                               value="{{businessInfo.closingTime}}">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Descripción</label>
+                                    <textarea class="form-control" name="description" rows="3">{{businessInfo.description}}</textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{/content}}
+{{/extend}}

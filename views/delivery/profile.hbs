@@ -1,0 +1,143 @@
+<div class="row">
+    <div class="col-md-3">
+        {{> delivery/menu}}
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, #a7d0cd 0%, #b5ead7 100%);">
+                <h4 class="mb-0"><i class="fas fa-user-circle"></i> Mi Perfil - Delivery</h4>
+            </div>
+            <div class="card-body">
+                <form>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombre *</label>
+                            <input type="text" class="form-control" value="Carlos" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Apellido *</label>
+                            <input type="text" class="form-control" value="Rodríguez" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-control" value="delivery@test.com" disabled 
+                                   style="background-color: #f5f5f5;">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Teléfono *</label>
+                            <input type="tel" class="form-control" value="809-555-1234" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Vehículo</label>
+                            <select class="form-select">
+                                <option selected>Moto</option>
+                                <option>Auto</option>
+                                <option>Bicicleta</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Placa del vehículo</label>
+                            <input type="text" class="form-control" value="ABC-123">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Estado actual</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="status" id="available" checked>
+                            <label class="form-check-label text-success" for="available">
+                                <i class="fas fa-circle"></i> Disponible
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="status" id="busy">
+                            <label class="form-check-label text-warning" for="busy">
+                                <i class="fas fa-circle"></i> En entrega
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="status" id="offline">
+                            <label class="form-check-label text-secondary" for="offline">
+                                <i class="fas fa-circle"></i> No disponible
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Zonas de entrega</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="zone1" checked>
+                            <label class="form-check-label" for="zone1">
+                                Distrito Nacional
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="zone2" checked>
+                            <label class="form-check-label" for="zone2">
+                                Santo Domingo Este
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="zone3">
+                            <label class="form-check-label" for="zone3">
+                                Santo Domingo Oeste
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn" style="background-color: #f8c8dc; color: #5a5a5a; min-width: 200px;">
+                            <i class="fas fa-save"></i> Actualizar Perfil
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Estadísticas -->
+                <div class="mt-5 pt-4 border-top">
+                    <h5 class="mb-3"><i class="fas fa-chart-bar"></i> Mis Estadísticas</h5>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <div class="card text-center" style="background-color: #f9f9f9;">
+                                <div class="card-body">
+                                    <h2 class="text-success mb-0">156</h2>
+                                    <p class="text-muted mb-0">Entregas totales</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card text-center" style="background-color: #f9f9f9;">
+                                <div class="card-body">
+                                    <h2 class="text-primary mb-0">4.8</h2>
+                                    <p class="text-muted mb-0">Calificación</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card text-center" style="background-color: #f9f9f9;">
+                                <div class="card-body">
+                                    <h2 class="text-warning mb-0">3</h2>
+                                    <p class="text-muted mb-0">Entregas hoy</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card text-center" style="background-color: #f9f9f9;">
+                                <div class="card-body">
+                                    <h2 class="text-info mb-0">98%</h2>
+                                    <p class="text-muted mb-0">Tasa éxito</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

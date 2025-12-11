@@ -1,0 +1,91 @@
+<div class="row">
+    <div class="col-md-3">
+        {{> admin/menu active="businesses"}}
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, #a7d0cd 0%, #b5ead7 100%);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0"><i class="fas fa-store"></i> Nuevo Comercio</h4>
+                    <a href="/admin/businesses" class="btn btn-sm" style="background-color: #f8c8dc; color: #5a5a5a;">
+                        <i class="fas fa-arrow-left"></i> Volver
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <form action="/admin/businesses" method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombre del Comercio *</label>
+                            <input type="text" class="form-control" name="businessName" required 
+                                   placeholder="Ej: Pizzería La Italiana">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-control" name="email" required 
+                                   placeholder="ejemplo@comercio.com">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Teléfono *</label>
+                            <input type="tel" class="form-control" name="phone" required 
+                                   placeholder="809-123-4567">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tipo de Comercio</label>
+                            <select class="form-select" name="businessType">
+                                {{#each businessTypes}}
+                                <option value="{{this._id}}">{{this.name}}</option>
+                                {{else}}
+                                <option value="1">Restaurantes</option>
+                                <option value="2">Supermercados</option>
+                                <option value="3">Farmacias</option>
+                                {{/each}}
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Hora de apertura *</label>
+                            <input type="time" class="form-control" name="openingTime" value="08:00" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Hora de cierre *</label>
+                            <input type="time" class="form-control" name="closingTime" value="21:00" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Dirección</label>
+                        <textarea class="form-control" name="address" rows="2" 
+                                  placeholder="Calle Principal #123, Ciudad"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        <textarea class="form-control" name="description" rows="3" 
+                                  placeholder="Describe tu comercio..."></textarea>
+                    </div>
+                    
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" name="isActive" id="isActive" checked>
+                        <label class="form-check-label" for="isActive">
+                            Comercio activo (aparecerá en la plataforma)
+                        </label>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/admin/businesses" class="btn btn-secondary me-2">Cancelar</a>
+                        <button type="submit" class="btn" style="background-color: #f8c8dc; color: #5a5a5a;">
+                            <i class="fas fa-save"></i> Guardar Comercio
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,131 @@
+<div class="row">
+    <div class="col-md-3">
+        {{> client/menu active="orders"}}
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, #f8c8dc 0%, #f5b5e6 100%);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0"><i class="fas fa-file-invoice"></i> Detalle del Pedido</h4>
+                    <a href="/client/orders" class="btn btn-sm" style="background-color: #a7d0cd; color: white;">
+                        <i class="fas fa-arrow-left"></i> Volver
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Información del pedido -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card h-100" style="background-color: #f9f9f9;">
+                            <div class="card-body">
+                                <h6><i class="fas fa-info-circle"></i> Información del Pedido</h6>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Número:</strong></td>
+                                        <td>{{order.orderNumber}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Fecha:</strong></td>
+                                        <td>{{formatDate order.createdAt}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Comercio:</strong></td>
+                                        <td>{{order.business.businessName}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Estado:</strong></td>
+                                        <td>
+                                            {{#if (eq order.status 'completed')}}
+                                                <span class="badge bg-success">Completado</span>
+                                            {{else if (eq order.status 'processing')}}
+                                                <span class="badge bg-warning text-dark">Procesando</span>
+                                            {{else if (eq order.status 'pending')}}
+                                                <span class="badge bg-info">Pendiente</span>
+                                            {{else}}
+                                                <span class="badge bg-secondary">{{order.status}}</span>
+                                            {{/if}}
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100" style="background-color: #f9f9f9;">
+                            <div class="card-body">
+                                <h6><i class="fas fa-receipt"></i> Resumen de Pago</h6>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td>Subtotal:</td>
+                                        <td class="text-end">RD$ {{order.total}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ITBIS (18%):</td>
+                                        <td class="text-end">RD$ {{multiply order.total 0.18}}</td>
+                                    </tr>
+                                    <tr class="table-success">
+                                        <td><strong>Total:</strong></td>
+                                        <td class="text-end fw-bold">RD$ {{multiply order.total 1.18}}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Productos del pedido -->
+                <div class="card mb-4">
+                    <div class="card-header" style="background-color: #c1e1c1;">
+                        <h5 class="mb-0"><i class="fas fa-list"></i> Productos del Pedido</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th class="text-center">Cantidad</th>
+                                        <th class="text-end">Precio Unitario</th>
+                                        <th class="text-end">Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {{#each order.products}}
+                                    <tr>
+                                        <td>
+                                            <strong>{{this.product.name}}</strong>
+                                        </td>
+                                        <td class="text-center">{{this.quantity}}</td>
+                                        <td class="text-end">RD$ {{this.product.price}}</td>
+                                        <td class="text-end">RD$ {{multiply this.product.price this.quantity}}</td>
+                                    </tr>
+                                    {{/each}}
+                                </tbody>
+                                <tfoot>
+                                    <tr class="table-success">
+                                        <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                                        <td class="text-end fw-bold">RD$ {{order.total}}</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Botones de acción -->
+                <div class="text-center">
+                    {{#if (eq order.status 'processing')}}
+                    <button class="btn btn-lg" style="background-color: #f8c8dc; color: #5a5a5a; min-width: 200px;">
+                        <i class="fas fa-clock"></i> Pedido en Proceso
+                    </button>
+                    {{else if (eq order.status 'completed')}}
+                    <button class="btn btn-lg" style="background-color: #c1e1c1; color: #5a5a5a; min-width: 200px;">
+                        <i class="fas fa-check-circle"></i> Pedido Completado
+                    </button>
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

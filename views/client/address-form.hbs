@@ -1,0 +1,109 @@
+<div class="row">
+    <div class="col-md-3">
+        {{> client/menu active="addresses"}}
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, #ffdac1 0%, #fdfd96 100%);">
+                <h4 class="mb-0">
+                    <i class="fas fa-map-marker-alt"></i> 
+                    <span id="form-title">Nueva Dirección</span>
+                </h4>
+            </div>
+            <div class="card-body">
+                <form id="address-form">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Nombre de la dirección *</label>
+                        <input type="text" class="form-control" id="name" name="name" 
+                               placeholder="Ej: Casa, Oficina, Apartamento" required>
+                        <div class="form-text">Un nombre para identificar esta dirección</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Descripción completa *</label>
+                        <textarea class="form-control" id="description" name="description" 
+                                  rows="3" placeholder="Calle, número, sector, ciudad..." required></textarea>
+                        <div class="form-text">Ingresa la dirección completa con detalles</div>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="isDefault" name="isDefault">
+                        <label class="form-check-label" for="isDefault">
+                            Establecer como dirección predeterminada
+                        </label>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="/client/addresses" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn" style="background-color: #a7d0cd; color: white;">
+                            <i class="fas fa-save"></i> Guardar Dirección
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Verificar si estamos editando
+    const editingAddress = JSON.parse(localStorage.getItem('editingAddress'));
+    const editingIndex = localStorage.getItem('editingIndex');
+    
+    if (editingAddress) {
+        // Cambiar título
+        document.getElementById('form-title').textContent = 'Editar Dirección';
+        
+        // Llenar formulario con datos existentes
+        document.getElementById('name').value = editingAddress.name;
+        document.getElementById('description').value = editingAddress.description;
+        document.getElementById('isDefault').checked = editingAddress.isDefault || false;
+    }
+    
+    // Manejar envío del formulario
+    document.getElementById('address-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const description = document.getElementById('description').value;
+        const isDefault = document.getElementById('isDefault').checked;
+        
+        // Obtener direcciones existentes
+        let addresses = JSON.parse(localStorage.getItem('addresses')) || [];
+        
+        if (editingAddress) {
+            // Actualizar dirección existente
+            addresses[editingIndex] = { name, description, isDefault };
+            
+            // Limpiar datos de edición
+            localStorage.removeItem('editingAddress');
+            localStorage.removeItem('editingIndex');
+        } else {
+            // Si es la primera dirección o se marca como predeterminada
+            if (isDefault) {
+                // Quitar predeterminado de todas las direcciones
+                addresses.forEach(addr => addr.isDefault = false);
+            } else if (addresses.length === 0) {
+                // Primera dirección siempre es predeterminada
+                isDefault = true;
+            }
+            
+            // Agregar nueva dirección
+            addresses.push({ name, description, isDefault });
+        }
+        
+        // Guardar en localStorage
+        localStorage.setItem('addresses', JSON.stringify(addresses));
+        
+        // Mostrar mensaje de éxito
+        alert(editingAddress ? 'Dirección actualizada exitosamente' : 'Dirección creada exitosamente');
+        
+        // Redirigir a listado
+        window.location.href = '/client/addresses';
+    });
+});
+</script>

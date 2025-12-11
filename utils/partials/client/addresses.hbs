@@ -1,0 +1,64 @@
+<div class="row">
+    <div class="col-md-3">
+        {{> client/menu active="addresses"}}
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background-color: #d8bfd8;">
+                <h4 class="mb-0"><i class="fas fa-map-marker-alt"></i> Mis Direcciones</h4>
+                <a href="/client/addresses/new" class="btn btn-sm" style="background-color: #a7d0cd; color: white;">
+                    <i class="fas fa-plus"></i> Nueva Dirección
+                </a>
+            </div>
+            <div class="card-body">
+                {{#if addresses.length}}
+                <div class="row">
+                    {{#each addresses}}
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5 class="card-title">{{this.name}}</h5>
+                                        <p class="card-text">{{this.description}}</p>
+                                        {{#if this.isDefault}}
+                                        <span class="badge bg-success">Predeterminada</span>
+                                        {{/if}}
+                                    </div>
+                                    <div class="btn-group">
+                                        <a href="/client/addresses/{{this._id}}/edit" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <button onclick="confirmDelete('{{this._id}}')" class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{/each}}
+                </div>
+                {{else}}
+                <div class="text-center py-5">
+                    <i class="fas fa-map-marked-alt fa-3x text-muted mb-3"></i>
+                    <h4>No tienes direcciones guardadas</h4>
+                    <p class="text-muted">Agrega una dirección para poder hacer pedidos</p>
+                    <a href="/client/addresses/new" class="btn" style="background-color: #a7d0cd; color: white;">
+                        <i class="fas fa-plus"></i> Agregar Dirección
+                    </a>
+                </div>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function confirmDelete(addressId) {
+    if (confirm('¿Está seguro que desea eliminar esta dirección?')) {
+        window.location.href = `/client/addresses/${addressId}/delete`;
+    }
+}
+</script>
